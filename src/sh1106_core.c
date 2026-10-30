@@ -22,7 +22,7 @@ typedef enum {
 	SET_CONTRAST = 0x81
 } sh1106_cmd_t;
 
-/* Position of a pixel in buffer. `valid` is false if out-of-range. */
+/* Position of a pixel in buffer. */
 typedef struct {
 	uint8_t page;
 	uint8_t byte;
