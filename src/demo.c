@@ -191,7 +191,9 @@ void demo_gfx_fill_rect(sh1106_t *disp) {
 	}
 }
 
-void demo(sh1106_t *disp) {
+void demo_full(sh1106_t *disp) {
+	assert(disp);
+
 	sh1106_set_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
@@ -239,4 +241,59 @@ void demo(sh1106_t *disp) {
 	demo_gfx_fill_rect(disp);
 	sh1106_set_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
+}
+
+void demo_char(sh1106_t *disp, int x, int y, sh1106_color_t color) {
+	assert(disp);
+
+	int char_width = 8;
+	int char_height = 8;
+
+	for (int w = 0; w < char_width; w++) {
+		for (int h = 0; h < char_height; h++) {
+			bool is_border = (h == 0 || h == char_height - 1) || (w == 0 || w == char_width - 1);
+			if (is_border) {
+				sh1106_set_pixel(disp, x + w, y + h, SH1106_BLACK);
+				continue;
+			}
+			sh1106_set_pixel(disp, x + w, y + h, color);
+		}
+	}
+}
+
+void demo_font(sh1106_t *disp) {
+	assert(disp);
+
+	int char_width = 8;
+	int char_height = 8;
+
+	int start_x = 10;
+	int start_y = 10;
+
+	uint8_t c[8] = {0x18, 0x3C, 0x66, 0x7E, 0x66, 0x66, 0x66, 0x00};
+
+	for (int i = 0; i < sizeof(c); i++) {
+		disp->buffer[3][i] = c[i];
+	}
+
+	sh1106_flush(disp);
+
+	// while (true) {
+	// 	for (int y = 0; y < SH1106_HEIGHT; y += char_height) {
+	// 		for (int x = 0; x < SH1106_WIDTH; x += char_width) {
+	// 			demo_char(disp, x, y, SH1106_INVERT);
+	// 		}
+	// 	}
+	// 	sh1106_flush(disp);
+	// 	sleep_ms(200);
+	// 	// sleep_ms(1);
+	// 	// for (int y = 0; y < SH1106_HEIGHT; y += char_height) {
+	// 	// 	for (int x = 0; x < SH1106_WIDTH; x += char_width) {
+	// 	// 		demo_char(disp, x, y, SH1106_BLACK);
+	// 	// 	}
+	// 	// }
+	// 	// sleep_ms(1);
+	// }
+
+	// sh1106_flush(disp);
 }

@@ -45,7 +45,7 @@ int main(void) {
 	}
 
 	log_info("demo: begin");
-	demo(&disp);
+	demo_font(&disp);
 	log_info("demo: complete");
 
 	/* Keep looping instead of exiting. */

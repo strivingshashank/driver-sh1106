@@ -3,6 +3,7 @@
 
 #include "sh1106_core.h"
 
-void demo(sh1106_t *disp);
+void demo_full(sh1106_t *disp);
+void demo_font(sh1106_t *disp);
 
 #endif
