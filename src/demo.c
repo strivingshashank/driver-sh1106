@@ -13,7 +13,7 @@ void demo_core_display(sh1106_t *disp) {
 	assert(disp);
 
 	for (int i = 0; i < 10; i++) {
-		sh1106_set_screen(disp, SH1106_INVERT);
+		sh1106_fill_screen(disp, SH1106_INVERT);
 		sh1106_flush(disp);
 		sleep_ms(DELAY_MS);
 	}
@@ -22,7 +22,7 @@ void demo_core_display(sh1106_t *disp) {
 void demo_core_contrast(sh1106_t *disp) {
 	assert(disp);
 
-	sh1106_set_screen(disp, SH1106_WHITE);
+	sh1106_fill_screen(disp, SH1106_WHITE);
 	sh1106_flush(disp);
 
 	sh1106_set_contrast(disp, 0);
@@ -43,7 +43,7 @@ void demo_core_screen(sh1106_t *disp) {
 	assert(disp);
 
 	for (int i = 0; i < 10; i++) {
-		sh1106_set_screen(disp, SH1106_INVERT);
+		sh1106_fill_screen(disp, SH1106_INVERT);
 		sh1106_flush(disp);
 		sleep_ms(DELAY_MS);
 	}
@@ -194,52 +194,52 @@ void demo_gfx_fill_rect(sh1106_t *disp) {
 void demo_full(sh1106_t *disp) {
 	assert(disp);
 
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: core: display ON/OFF");
 	demo_core_display(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: core: display contrast");
 	demo_core_contrast(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: core: screen fill/clear");
 	demo_core_screen(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: core: screen pixel");
 	demo_core_pixel(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: gfx: line");
 	demo_gfx_line(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: gfx: hline");
 	demo_gfx_hline(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: gfx: vline");
 	demo_gfx_vline(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: gfx: rect");
 	demo_gfx_rect(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 
 	log_debug("demo: gfx: fill rect");
 	demo_gfx_fill_rect(disp);
-	sh1106_set_screen(disp, SH1106_BLACK);
+	sh1106_fill_screen(disp, SH1106_BLACK);
 	sh1106_flush(disp);
 }
 
@@ -270,12 +270,12 @@ void demo_font(sh1106_t *disp) {
 	int start_x = 10;
 	int start_y = 10;
 
-	uint8_t c[8] = {0x18, 0x3C, 0x66, 0x7E, 0x66, 0x66, 0x66, 0x00};
+	ubyte_t c[8] = {0x18, 0x3C, 0x66, 0x7E, 0x66, 0x66, 0x66, 0x00};
 
-	for (int i = 0; i < sizeof(c); i++) {
-		disp->buffer[3][i] = c[i];
-	}
-
+	// for (int i = 0; i < sizeof(c); i++) {
+	// 	sh1106_set_byte(disp, 0, i, c[i]);
+	// }
+	sh1106_set_byte(disp, 0, 10, 128);
 	sh1106_flush(disp);
 
 	// while (true) {
