@@ -67,7 +67,7 @@ void sh1106_draw_line(sh1106_t *disp, int x0, int y0, int x1, int y1, sh1106_col
 	}
 }
 
-void sh1106_draw_hline(sh1106_t *disp, int x0, int y0, int width, sh1106_color_t color) {
+void sh1106_draw_hline(sh1106_t *disp, int x, int y, int width, sh1106_color_t color) {
 	if (!disp) {
 		return;
 	}
@@ -75,10 +75,10 @@ void sh1106_draw_hline(sh1106_t *disp, int x0, int y0, int width, sh1106_color_t
 		return;
 	}
 
-	sh1106_draw_line(disp, x0, y0, (x0 + width - 1), y0, color);
+	sh1106_draw_line(disp, x, y, (x + width - 1), y, color);
 }
 
-void sh1106_draw_vline(sh1106_t *disp, int x0, int y0, int height, sh1106_color_t color) {
+void sh1106_draw_vline(sh1106_t *disp, int x, int y, int height, sh1106_color_t color) {
 	if (!disp) {
 		return;
 	}
@@ -86,10 +86,10 @@ void sh1106_draw_vline(sh1106_t *disp, int x0, int y0, int height, sh1106_color_
 		return;
 	}
 
-	sh1106_draw_line(disp, x0, y0, x0, (y0 + height - 1), color);
+	sh1106_draw_line(disp, x, y, x, (y + height - 1), color);
 }
 
-void sh1106_draw_rect(sh1106_t *disp, int x0, int y0, int width, int height, sh1106_color_t color) {
+void sh1106_draw_rect(sh1106_t *disp, int x, int y, int width, int height, sh1106_color_t color) {
 	if (!disp) {
 		return;
 	}
@@ -97,18 +97,18 @@ void sh1106_draw_rect(sh1106_t *disp, int x0, int y0, int width, int height, sh1
 		return;
 	}
 
-	sh1106_draw_hline(disp, x0, y0, width, color);
-	sh1106_draw_hline(disp, x0, (y0 + height - 1), width, color);
-	sh1106_draw_vline(disp, x0, y0, height, color);
-	sh1106_draw_vline(disp, (x0 + width - 1), y0, height, color);
+	sh1106_draw_hline(disp, x, y, width, color);
+	sh1106_draw_hline(disp, x, (y + height - 1), width, color);
+	sh1106_draw_vline(disp, x, y, height, color);
+	sh1106_draw_vline(disp, (x + width - 1), y, height, color);
 }
 
-void sh1106_fill_rect(sh1106_t *disp, int x0, int y0, int width, int height, sh1106_color_t color) {
+void sh1106_fill_rect(sh1106_t *disp, int x, int y, int width, int height, sh1106_color_t color) {
 	if (!disp) {
 		return;
 	}
 
 	for (int i = 0; i < height; i++) {
-		sh1106_draw_hline(disp, x0, (y0 + i), width, color);
+		sh1106_draw_hline(disp, x, (y + i), width, color);
 	}
 }
