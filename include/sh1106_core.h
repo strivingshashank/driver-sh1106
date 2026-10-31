@@ -48,16 +48,17 @@ void sh1106_display_off(const sh1106_t *disp);
  */
 void sh1106_set_contrast(const sh1106_t *disp, uint8_t level);
 
-/* Set a `sh1106_color_t` for the entire display.
- * Any unknown color is ignored.
- * Writes to buffer, use `sh1106_flush` to send to display.
- */void sh1106_set_screen(sh1106_t *disp, sh1106_color_t color);
-
 /* Set a `sh1106_color_t` for a pixel.
- * If pixel is out of bound, it is ignored.
  * Any out-of-bound index or unknown color is ignored.
  * Writes to buffer, use `sh1106_flush` to send to display.
  */
 void sh1106_set_pixel(sh1106_t *disp, int x, int y, sh1106_color_t color);
+
+/* Set value for a byte.
+ * Each byte is vertical. LSB at top, MSB at bottom.
+ * Any out-of-bound index or unknown color is ignored.
+ * Writes to buffer, use `sh1106_flush` to send to display.
+ */
+void sh1106_set_byte(sh1106_t *disp, uint8_t page, uint8_t byte, uint8_t val);
 
 #endif /* PI_PICO_SH1106_CORE_H */

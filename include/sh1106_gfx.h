@@ -3,6 +3,12 @@
 
 #include "sh1106_core.h"
 
+/* Fill the entire screen with `color`.
+ * Any unknown color is ignored.
+ * Writes to buffer, use `sh1106_flush` to send to display.
+ */
+void sh1106_fill_screen(sh1106_t *disp, sh1106_color_t color);
+
 /* Draws a line from `(x0, y0)` to `(x1, y1)` of `color`.
  * Out-of-bound line is clipped.
  */

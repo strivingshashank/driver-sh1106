@@ -2,6 +2,33 @@
 #include "sh1106_core.h"
 
 #include <stdlib.h>
+#include <string.h>
+
+void sh1106_fill_screen(sh1106_t *disp, sh1106_color_t color) {
+	if (!disp) {
+		return;
+	}
+
+	if (color == SH1106_INVERT) {
+		uint8_t *byte_buffer = (uint8_t *)disp->buffer;
+		size_t len = sizeof(disp->buffer);
+		for (size_t i = 0; i < len; i++) {
+			byte_buffer[i] = ~byte_buffer[i];
+		}
+		return;
+	}
+
+	switch (color) {
+	case SH1106_BLACK:
+		memset(disp->buffer, 0, sizeof(disp->buffer));
+		break;
+	case SH1106_WHITE:
+		memset(disp->buffer, 0xFF, sizeof(disp->buffer));
+		break;
+	default:
+		break;
+	}
+}
 
 void sh1106_draw_line(sh1106_t *disp, int x0, int y0, int x1, int y1, sh1106_color_t color) {
 	/* This particular function follows a generalised Breneham's Line Algorithm.
