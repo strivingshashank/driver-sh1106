@@ -87,8 +87,12 @@ static int sh1106_write_data_stream(const sh1106_t *disp, const uint8_t *data, s
 }
 
 bool sh1106_init(sh1106_t *disp, i2c_inst_t *i2c, uint8_t address) {
-	assert(disp);
-	assert(i2c);
+	if (!disp) {
+		return false;
+	}
+	if (!i2c) {
+		return false;
+	}
 
 	disp->i2c = i2c;
 	disp->address = address;
@@ -123,7 +127,9 @@ bool sh1106_init(sh1106_t *disp, i2c_inst_t *i2c, uint8_t address) {
 }
 
 void sh1106_flush(const sh1106_t *disp) {
-	assert(disp);
+	if (!disp) {
+		return;
+	}
 
 	for (uint8_t page_idx = 0; page_idx < SH1106_PAGES; page_idx++) {
 		uint8_t cmds[3] = {SET_PAGE_ADDR | page_idx, SET_LOWER_COL_ADDR | SH1106_COL_OFFSET,
@@ -134,48 +140,32 @@ void sh1106_flush(const sh1106_t *disp) {
 }
 
 void sh1106_display_on(const sh1106_t *disp) {
-	assert(disp);
+	if (!disp) {
+		return;
+	}
 	sh1106_write_cmd(disp, SET_DISPLAY_ON);
 }
 
 void sh1106_display_off(const sh1106_t *disp) {
-	assert(disp);
+	if (!disp) {
+		return;
+	}
 	sh1106_write_cmd(disp, SET_DISPLAY_OFF);
 }
 
 void sh1106_set_contrast(const sh1106_t *disp, uint8_t level) {
-	assert(disp);
+	if (!disp) {
+		return;
+	}
 
 	uint8_t cmds[2] = {SET_CONTRAST, level};
 	sh1106_write_cmd_stream(disp, cmds, sizeof(cmds));
 }
 
-void sh1106_set_screen(sh1106_t *disp, sh1106_color_t color) {
-	assert(disp);
-
-	if (color == SH1106_INVERT) {
-		uint8_t *byte_buffer = (uint8_t *)disp->buffer;
-		size_t len = sizeof(disp->buffer);
-		for (size_t i = 0; i < len; i++) {
-			byte_buffer[i] = ~byte_buffer[i];
-		}
+void sh1106_set_pixel(sh1106_t *disp, int x, int y, sh1106_color_t color) {
+	if (!disp) {
 		return;
 	}
-
-	switch (color) {
-	case SH1106_BLACK:
-		memset(disp->buffer, 0, sizeof(disp->buffer));
-		break;
-	case SH1106_WHITE:
-		memset(disp->buffer, 0xFF, sizeof(disp->buffer));
-		break;
-	default:
-		break;
-	}
-}
-
-void sh1106_set_pixel(sh1106_t *disp, int x, int y, sh1106_color_t color) {
-	assert(disp);
 
 	sh1106_display_pos_t pos = {0};
 	if (!sh1106_get_pos(x, y, &pos)) {
@@ -195,4 +185,17 @@ void sh1106_set_pixel(sh1106_t *disp, int x, int y, sh1106_color_t color) {
 	default:
 		break;
 	}
+}
+
+void sh1106_set_byte(sh1106_t *disp, uint8_t page, uint8_t byte, uint8_t val) {
+	if (!disp) {
+		return;
+	}
+
+	bool out_of_bound = (SH1106_PAGES <= page) || (SH1106_WIDTH <= byte);
+	if (out_of_bound) {
+		return;
+	}
+
+	disp->buffer[page][byte] = val;
 }
