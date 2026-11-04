@@ -14,6 +14,8 @@ add_executable(sh1106
         src/log.c
         src/sh1106_core.c
         src/sh1106_gfx.c
+        src/sh1106_text.c
+        src/sh1106_util.c
         src/demo.c
 )
 
