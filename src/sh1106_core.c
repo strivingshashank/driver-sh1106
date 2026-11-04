@@ -1,4 +1,5 @@
 #include "sh1106_core.h"
+#include "sh1106_util.h"
 
 #include <assert.h>
 #include <string.h>
@@ -21,33 +22,6 @@ typedef enum {
 	SET_HIGHER_COL_ADDR = 0x10,
 	SET_CONTRAST = 0x81
 } sh1106_cmd_t;
-
-/* Position of a pixel in buffer. */
-typedef struct {
-	uint8_t page;
-	uint8_t byte;
-	uint8_t bit;
-} sh1106_display_pos_t;
-
-/* Sets `pos` corresponding to `x` and `y`.
- * Returns true if x and y are in bound, false otherwise.
- */
-static bool sh1106_get_pos(int x, int y, sh1106_display_pos_t *pos) {
-	assert(pos);
-
-	bool valid_x = (0 <= x) && (x < SH1106_WIDTH);
-	bool valid_y = (0 <= y) && (y < SH1106_HEIGHT);
-	bool valid_xy = valid_x && valid_y;
-	if (!valid_xy) {
-		return false;
-	}
-
-	pos->page = y / 8;
-	pos->byte = x;
-	pos->bit = y % 8;
-
-	return true;
-}
 
 /* Writes data to the display over I2C.
  * Only point-of-contact with the I2C connection.
