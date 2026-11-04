@@ -1,7 +1,7 @@
 #include "demo.h"
 #include "log.h"
 #include "sh1106_core.h"
-#include "util.h"
+#include "sh1106_util.h"
 
 #include <assert.h>
 #include <hardware/gpio.h>
@@ -46,6 +46,7 @@ int main(void) {
 
 	log_info("demo: begin");
 	demo_font(&disp);
+	sh1106_flush(&disp);
 	log_info("demo: complete");
 
 	/* Keep looping instead of exiting. */
