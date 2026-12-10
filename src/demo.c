@@ -285,16 +285,33 @@ void demo_char(sh1106_t *disp, int x, int y, sh1106_color_t color) {
 void demo_font(sh1106_t *disp) {
 	assert(disp);
 
-	char c = 32;
-	for (uint8_t y = 0; y < 8; y++) {
-		for (uint8_t x = 0; x < 16; x++) {
-			log_debug("(x, y):(%d, %d) -> %c", x, y, c);
-			sh1106_write_char(disp, x, y, c % 96);
-			c++;
-		}
-		sh1106_flush(disp);
-		sleep_ms(200);
-	}
+	sh1106_set_cursor(disp, 8, 4);
+	sh1106_write_char(disp, 'X');
+	sh1106_write_char(disp, 'Y');
+	sh1106_write_char(disp, 'Z');
+
+	// while (true) {
+	// 	char c = ' ';
+	// 	for (uint8_t y = 0; y < 8; y++) {
+	// 		for (uint8_t x = 0; x < 16; x++) {
+	// 			if ('~' <= c) {
+	// 				goto CLEAR;
+	// 			}
+
+	// 			log_debug("(x, y):(%d, %d) -> %c", x, y, c);
+	// 			sh1106_write_char(disp, c);
+	// 			c++;
+	// 			sleep_ms(20);
+	// 		}
+	// 	}
+
+	// CLEAR:
+	// 	sh1106_flush(disp);
+	// 	sleep_ms(200);
+	// 	sh1106_fill_screen(disp, SH1106_BLACK);
+	// 	sh1106_flush(disp);
+	// 	// sleep_ms(200);
+	// }
 }
 
 void demo_img(sh1106_t *disp) {
@@ -311,4 +328,15 @@ void demo_img(sh1106_t *disp) {
 	}
 
 	// memcpy(disp->buffer, ips_logo, sizeof(ips_logo));
+}
+
+void demo_set_byte(sh1106_t *disp) {
+	assert(disp);
+
+	uint8_t data[200] = {0};
+	for (int i = 0; i < 200; i++) {
+		data[i] = i;
+	}
+
+	sh1106_set_bytes(disp,4,2, data, sizeof(data));
 }
