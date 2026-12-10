@@ -74,7 +74,23 @@ void h_to_v(const uint8_t (*hchar)[8], uint8_t (*vchar)[8]) {
 	}
 }
 
-void sh1106_write_char(sh1106_t *disp, int x, int y, char c) {
+void sh1106_set_cursor(sh1106_t *disp, int x, int y) {
+	if (!disp) {
+		return;
+	}
+
+	/* Bound check. */
+	// bool out_of_bound_x = (x < 0) || (SH1106_WIDTH / FONT_SIZE <= x);
+	// bool out_of_bound_y = (y < 0) || (SH1106_HEIGHT / FONT_SIZE <= y);
+	// if (out_of_bound_x || out_of_bound_y) {
+	// 	return;
+	// }
+
+	disp->cursor.x = x;
+	disp->cursor.y = y;
+}
+
+void sh1106_write_char(sh1106_t *disp, char c) {
 	if (!disp) {
 		return;
 	}
@@ -85,13 +101,12 @@ void sh1106_write_char(sh1106_t *disp, int x, int y, char c) {
 	}
 	char_idx -= FONT_LOW_CHAR;
 
-	uint8_t page = y % SH1106_PAGES;
-	uint8_t byte = x * SH1106_PAGES;
+	uint8_t page = disp->cursor.y % SH1106_PAGES;
+	uint8_t byte = disp->cursor.x * SH1106_PAGES;
 
 	// log_debug("page:%d", page);
 	// log_debug("byte:%d", byte);
 
-	for (uint8_t i = 0; i < 8; i++) {
-		sh1106_set_byte(disp, page, byte + i, DEFAULT_FONT[char_idx][i]);
-	}
+	sh1106_set_bytes(disp, page, byte, DEFAULT_FONT[char_idx], FONT_SIZE);
+	disp->cursor.x += 1;
 }
