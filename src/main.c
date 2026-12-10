@@ -26,9 +26,8 @@ int main(void) {
 	stdio_init_all();
 
 	/* Wait for serial connection. */
-	while (!stdio_usb_connected()) {
-		sleep_ms(10);
-	}
+	sleep_ms(1000);
+
 	log_info("connected: serial");
 
 	log_info("setup: gpio: begin");
@@ -45,7 +44,9 @@ int main(void) {
 	}
 
 	log_info("demo: begin");
-	demo_font(&disp);
+	// demo_img(&disp);
+	// demo_font(&disp);
+	demo_set_byte(&disp);
 	sh1106_flush(&disp);
 	log_info("demo: complete");
 
