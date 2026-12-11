@@ -61,6 +61,4 @@ void sh1106_set_pixel(sh1106_t *disp, int x, int y, sh1106_color_t color);
  */
 void sh1106_set_byte(sh1106_t *disp, uint8_t page, uint8_t byte, uint8_t val);
 
-// void sh1106_set_bytes(sh1106_t *disp, uint8_t page, uint8_t byte, const uint8_t *data, size_t len);
-
 #endif /* PI_PICO_SH1106_CORE_H */
