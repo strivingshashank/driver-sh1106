@@ -44,9 +44,9 @@ int main(void) {
 	}
 
 	log_info("demo: begin");
-	// demo_img(&disp);
+	demo_img(&disp);
 	// demo_font(&disp);
-	demo_set_byte(&disp);
+	// demo_set_byte(&disp);
 	sh1106_flush(&disp);
 	log_info("demo: complete");
 
