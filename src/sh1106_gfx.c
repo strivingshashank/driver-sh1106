@@ -112,3 +112,12 @@ void sh1106_fill_rect(sh1106_t *disp, int x, int y, int width, int height, sh110
 		sh1106_draw_hline(disp, x, (y + i), width, color);
 	}
 }
+
+void sh1106_draw_bitmap(sh1106_t *disp, const uint8_t *bitmap) {
+	if (!disp) {
+		return;
+	}
+
+	/* Tmp implementation. */
+	memcpy(disp->buffer, bitmap, 1024);
+}

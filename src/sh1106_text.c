@@ -86,8 +86,8 @@ void sh1106_set_cursor(sh1106_t *disp, int x, int y) {
 	// 	return;
 	// }
 
-	disp->cursor.x = x;
-	disp->cursor.y = y;
+	// disp->cursor.x = x;
+	// disp->cursor.y = y;
 }
 
 void sh1106_write_char(sh1106_t *disp, char c) {
@@ -101,12 +101,12 @@ void sh1106_write_char(sh1106_t *disp, char c) {
 	}
 	char_idx -= FONT_LOW_CHAR;
 
-	uint8_t page = disp->cursor.y % SH1106_PAGES;
-	uint8_t byte = disp->cursor.x * SH1106_PAGES;
+	// uint8_t page = disp->cursor.y % SH1106_PAGES;
+	// uint8_t byte = disp->cursor.x * SH1106_PAGES;
 
 	// log_debug("page:%d", page);
 	// log_debug("byte:%d", byte);
 
-	sh1106_set_bytes(disp, page, byte, DEFAULT_FONT[char_idx], FONT_SIZE);
-	disp->cursor.x += 1;
+	// sh1106_set_bytes(disp, page, byte, DEFAULT_FONT[char_idx], FONT_SIZE);
+	// disp->cursor.x += 1;
 }

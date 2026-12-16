@@ -32,4 +32,6 @@ void sh1106_draw_rect(sh1106_t *disp, int x, int y, int width, int height, sh110
 /* Draws an rectangle filled in `color` from `(x, y)` with `width` and `height`. */
 void sh1106_fill_rect(sh1106_t *disp, int x, int y, int width, int height, sh1106_color_t color);
 
+void sh1106_draw_bitmap(sh1106_t *disp, const uint8_t *bitmap);
+
 #endif /* PI_PICO_SH1106_GFX_H */
